@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Pilih kategori latihan digital.">
+    <title>Latihan Digital</title>
+    <script src="bahasa.js"></script>
+    <style>
+        :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17283b; background: #f4f4f9; }
+        body { margin: 0; padding: clamp(16px, 5vw, 48px); }
+        main { max-width: 680px; margin: 0 auto; background: white; border: 1px solid #d0d7e0;
+               border-radius: 12px; padding: clamp(16px, 5vw, 36px); }
+        h1 { font-size: clamp(24px, 6vw, 36px); line-height: 1.15; margin: 0 0 8px; }
+        p { margin: 0 0 22px; color: #40576a; }
+        nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        nav a { display: grid; place-items: center; min-height: 46px; padding: 5px; border-radius: 6px;
+                background: #e7f1ff; color: #004085; text-decoration: none; text-align: center; font-weight: 650; }
+        nav a:hover { background: #cce5ff; }
+        nav a:focus-visible { outline: 3px solid #1260a8; outline-offset: 2px; }
+        @media (min-width: 560px) { nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        .language { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+        .language label { font-weight: 650; }
+        .language select { font: inherit; color: inherit; background: white; border: 1px solid #8092a8;
+                           border-radius: 6px; min-height: 42px; padding: 5px 10px; }
+        .guide { margin-bottom: 20px; }
+        .guide h2 { margin: 0 0 8px; font-size: 1.1rem; }
+        .guide ul { margin: 0; padding-left: 19px; }
+        .guide li + li { margin-top: 7px; }
+        .selection { margin: 0 0 10px; font-size: 1rem; }
+    </style>
+</head>
+<body>
+<main>
+    <h1 data-copy="title">Latihan Digital</h1>
+    <div class="language">
+        <label for="language" data-copy="language">Bahasa</label>
+        <select id="language">
+            <option value="id" lang="id">Bahasa Indonesia</option>
+            <option value="en" lang="en">English</option>
+        </select>
+    </div>
+    <section class="guide" aria-labelledby="guideTitle">
+        <h2 id="guideTitle" data-copy="guide">Panduan Latihan</h2>
+        <ul>
+            <li><strong data-copy="desktop">PC/Laptop:</strong> <span data-copy="desktopText">Enter atau Tab untuk lanjut.</span></li>
+            <li><strong data-copy="phone">HP:</strong> <span data-copy="phoneText">Gunakan tombol Sebelumnya/Berikutnya.</span></li>
+            <li><strong data-copy="time">Waktu:</strong> <span data-copy="timeText">Jawaban terkunci saat waktu habis.</span></li>
+            <li><strong data-copy="finish">Selesai:</strong> <span data-copy="finishText">Akhiri materi lebih awal.</span></li>
+            <li><strong data-copy="shuffle">Acak Soal Baru:</strong> <span data-copy="shuffleText">Ulangi materi dengan soal baru.</span></li>
+            <li><strong data-copy="next">Materi Selanjutnya:</strong> <span data-copy="nextText">Lanjut ke materi berikutnya.</span></li>
+            <li><strong data-copy="scores">Lihat Skor Total:</strong> <span data-copy="scoresText">Lihat hasil seluruh materi setelah selesai.</span></li>
+        </ul>
+    </section>
+    <h2 class="selection" id="categoryTitle" data-copy="selection">Pilih Kategori</h2>
+    <nav aria-labelledby="categoryTitle">
+        <a href="kategori-a.html" data-category="A">Kategori A</a>
+        <a href="kategori-b.html" data-category="B">Kategori B</a>
+        <a href="kategori-c.html" data-category="C">Kategori C</a>
+        <a href="kategori-d.html" data-category="D">Kategori D</a>
+        <a href="kategori-e.html" data-category="E">Kategori E</a>
+        <a href="kategori-f.html" data-category="F">Kategori F</a>
+        <a href="kategori-g.html" data-category="G">Kategori G</a>
+    </nav>
+</main>
+<script>
+    const language = document.getElementById('language');
+    const originalCopy = Object.fromEntries(Array.from(document.querySelectorAll('[data-copy]'),
+        node => [node.dataset.copy, node.textContent]));
+    const englishCopy = {
+        title: 'Digital Practice',
+        language: 'Language',
+        guide: "Practice Guide",
+        desktop: "PC or laptop:",
+        desktopText: "Press Enter or Tab to continue.",
+        phone: "Phone:",
+        phoneText: "Use the Previous/Next buttons.",
+        time: "Time:",
+        timeText: "Answers are locked when time runs out.",
+        finish: "Finish:",
+        finishText: "End the section early.",
+        shuffle: "Shuffle Questions:",
+        shuffleText: "Repeat the section with new questions.",
+        next: "Next Section:",
+        nextText: "Move on to the next section.",
+        scores: "View Total Score:",
+        scoresText: "See your results after completing all sections.",
+        selection: 'Choose a Category',
+    };
+    function setLanguage(value) {
+        const english = value === 'en';
+        const copy = english ? englishCopy : originalCopy;
+        document.documentElement.lang = value;
+        document.title = copy.title;
+        language.value = value;
+        document.querySelectorAll('[data-copy]').forEach(node => {
+            node.textContent = copy[node.dataset.copy];
+        });
+        document.querySelectorAll('[data-category]').forEach(link => {
+            const category = link.dataset.category;
+            const label = english ? 'Category' : 'Kategori';
+            link.textContent = label + ' ' + category;
+            link.setAttribute('href', 'kategori-' + category.toLowerCase() + '.html?lang=' + value);
+        });
+    }
+    setLanguage(window.imariaEnglish ? 'en' : 'id');
+    language.addEventListener('change', () => {
+        const url = new URL(location.href);
+        url.searchParams.set('lang', language.value);
+        try { history.replaceState(null, '', url); } catch {}
+        try { localStorage.setItem('imaria-practice-language', language.value); } catch {}
+        setLanguage(language.value);
+    });
+</script>
+</body>
+</html>
